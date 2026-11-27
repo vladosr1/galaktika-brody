@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кібер клуб «Галактика» — Броди</title>
+<meta name="description" content="Кібер клуб у Бродах: PRO ZONE на RTX 4060 і моніторах 280 Гц, PS5, Drive Zone. Бронюй ПК у Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070708;--card:#111114;--line:#232328;--text:#f4f4f5;--muted:#9b9ba5;--red:#e5201c;--red2:#ff3b30}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,.logo,.num{font-family:"Russo One",system-ui,sans-serif;font-weight:400}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(7,7,8,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.5px}
+  .globe{width:34px;height:34px;border-radius:50%;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 14px rgba(229,32,28,.45)}
+  .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:700px){.nav-links{display:none}}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;font-size:15px;transition:.2s;cursor:pointer;border:0}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 6px 24px rgba(229,32,28,.35)}
+  .btn-red:hover{background:var(--red2);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--red)}
+
+  .hero{padding:90px 0 70px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 85% 20%,rgba(229,32,28,.28),transparent 45%),
+    linear-gradient(transparent 0 97%,rgba(255,255,255,.03) 97%) 0 0/100% 34px;pointer-events:none}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#ffb4b2;border:1px solid rgba(229,32,28,.45);padding:6px 12px;border-radius:99px;margin-bottom:22px;position:relative}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+  .hero h1{font-size:clamp(38px,8vw,78px);line-height:1;margin-bottom:18px;position:relative;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--red);text-shadow:0 0 30px rgba(229,32,28,.5)}
+  .hero p{color:var(--muted);font-size:18px;max-width:540px;margin-bottom:32px;position:relative}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:46px;position:relative}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .chip b{display:block;font-family:"Russo One";font-size:20px}
+  .chip small{color:var(--muted);font-size:12px}
+
+  section{padding:70px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-head h2{font-size:clamp(26px,4.5vw,40px);text-transform:uppercase;margin-bottom:6px}
+  .sec-head h2 span{color:var(--red)}
+  .sec-head p{color:var(--muted)}
+
+  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:24px}
+  .toggle button{background:none;border:0;color:var(--muted);font:700 14px Manrope;padding:10px 16px;border-radius:9px;cursor:pointer}
+  .toggle button.on{background:var(--red);color:#fff}
+
+  .zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .zone{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+  .zone:hover{border-color:rgba(229,32,28,.6);transform:translateY(-2px)}
+  .zone-top{background:linear-gradient(90deg,var(--red),#9d0f0c);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  .zone-top h3{font-family:"Russo One";font-weight:400;font-size:20px}
+  .zone-top span{font-size:12px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:99px}
+  .zone-body{padding:20px}
+  .zone-body .desc{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .rows{display:grid;gap:10px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b0b0d;border:1px solid var(--line);border-radius:12px}
+  .row .l{font-weight:700}
+  .row .l small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+  .row .num{font-size:24px;color:var(--red2)}
+  .row .num small{font-family:Manrope;font-size:13px;color:var(--muted)}
+
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .spec .ic{font-size:22px;margin-bottom:8px}
+  .spec small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .spec b{display:block;font-size:16px;margin-top:2px}
+
+  .bot{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center}
+  @media(max-width:860px){.bot{grid-template-columns:1fr}}
+  .bot ul{list-style:none;display:grid;gap:12px;margin:22px 0 28px}
+  .bot li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+  .bot li b{color:var(--text)}
+  .bot li i{font-style:normal;font-size:20px}
+  .phone{background:#0e1621;border:8px solid #1c1c22;border-radius:36px;padding:16px 12px;max-width:360px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(229,32,28,.15)}
+  .ph-head{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid #1f2b38;margin-bottom:12px}
+  .ph-head .globe{width:30px;height:30px;font-size:15px}
+  .ph-head b{font-size:14px;display:block}
+  .ph-head small{color:#6c8aa8;font-size:11px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:13px;margin-bottom:8px;line-height:1.4}
+  .msg.in{background:#182533;border-bottom-left-radius:4px}
+  .msg.out{background:#2b5278;margin-left:auto;border-bottom-right-radius:4px}
+  .kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+  .kb span{background:#1f3044;color:#8fc1f0;text-align:center;font-size:12px;padding:8px;border-radius:8px}
+  .kb span.sel{background:var(--red);color:#fff}
+
+  .today{background:linear-gradient(135deg,rgba(229,32,28,.18),rgba(229,32,28,.04));border:1px solid rgba(229,32,28,.4);border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .today h3{font-family:"Russo One";font-weight:400;font-size:22px;margin-bottom:4px}
+  .today p{color:var(--muted);font-size:14px;max-width:520px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.contact{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .r{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .r:last-child{border:0}
+  .r span{color:var(--muted)}
+  .map{min-height:240px;display:flex;align-items:center;justify-content:center;text-align:center;color:#55555e;background:repeating-linear-gradient(45deg,#121215 0 14px,#0f0f12 14px 28px)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#229ED9;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(34,158,217,.45);z-index:20}
+  .fab svg{width:26px;fill:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="globe">🌍</span>ГАЛАКТИКА</a>
+    <div class="nav-links">
+      <a href="#prices">Ціни</a>
+      <a href="#specs">Залізо</a>
+      <a href="#bot">Бронювання</a>
+      <a href="#contact">Контакти</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span>Кібер клуб · Броди</div>
+    <h1>Кібер клуб<br><em>«Галактика»</em></h1>
+    <p>RTX 4060, монітори 280 Гц, девайси HyperX, PS5 і Drive Zone. Бронюй комп у Telegram за хвилину.</p>
+    <div class="hero-btns">
+      <a href="#bot" class="btn btn-red">🎮 Забронювати ПК</a>
+      <a href="#prices" class="btn btn-ghost">Ціни</a>
+    </div>
+    <div class="chips">
+      <div class="chip"><b>RTX 4060</b><small>відеокарта</small></div>
+      <div class="chip"><b>280 Гц</b><small>монітори 24"</small></div>
+      <div class="chip"><b>від 65 ₴</b><small>за годину</small></div>
+      <div class="chip"><b>PS5</b><small>консолі</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Вартість <span>ігрової години</span></h2>
+      <p>Що більше граєш — то дешевша година</p>
+    </div>
+
+    <div class="toggle">
+      <button class="on" data-d="wd">Пн–Чт</button>
+      <button data-d="we">Пт–Нд</button>
+    </div>
+
+    <div class="zones">
+      <div class="zone">
+        <div class="zone-top"><h3>PRO ZONE</h3><span>ПК</span></div>
+        <div class="zone-body">
+          <div class="desc">RTX 4060 · 280 Гц · 24" · ігрові девайси HyperX</div>
+          <div class="rows">
+            <div class="row"><div class="l">1 година</div><div class="num" data-wd="75" data-we="80"><span class="v">75</span> <small>₴</small></div></div>
+            <div class="row"><div class="l">Пакет 3 години<small class="ph" data-wd="70 ₴/год" data-we="75 ₴/год">70 ₴/год</small></div><div class="num" data-wd="210" data-we="225"><span class="v">210</span> <small>₴</small></div></div>
+            <div class="row"><div class="l">Пакет 5 годин<small class="ph" data-wd="65 ₴/год" data-we="70 ₴/год">65 ₴/год</small></div><div class="num" data-wd="325" data-we="350"><span class="v">325</span> <small>₴</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zone">
+        <div class="zone-top"><h3>PS5</h3><span>консолі</span></div>
+        <div class="zone-body">
+          <div class="desc">Консолі нового покоління — для гри з друзями</div>
+          <div class="rows">
+            <div class="row"><div class="l">1 година</div><div class="num" data-wd="120" data-we="140"><span class="v">120</span> <small>₴</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zone">
+        <div class="zone-top"><h3>DRIVE ZONE</h3><span>симулятор</span></div>
+        <div class="zone-body">
+          <div class="desc">Гоночний симулятор з кермом і педалями</div>
+          <div class="rows">
+            <div class="row"><div class="l">1 година<small>будь-який день</small></div><div class="num">200 <small>₴</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Залізо <span>PRO зони</span></h2>
+      <p>На чому ти граєш</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="ic">🎮</div><small>Відеокарта</small><b>NVIDIA RTX 4060 8GB</b></div>
+      <div class="spec"><div class="ic">⚙️</div><small>Процесор</small><b>AMD Ryzen 5 5600</b></div>
+      <div class="spec"><div class="ic">🧠</div><small>Оперативна пам'ять</small><b>G.Skill 16 GB</b></div>
+      <div class="spec"><div class="ic">💾</div><small>Накопичувач</small><b>SSD M.2 Patriot 2 TB</b></div>
+      <div class="spec"><div class="ic">🖥️</div><small>Монітор</small><b>Lenovo 24" · 280 Гц</b></div>
+      <div class="spec"><div class="ic">🖱️</div><small>Мишка</small><b>HyperX Pulsefire Surge</b></div>
+      <div class="spec"><div class="ic">🎧</div><small>Гарнітура</small><b>HyperX Cloud Alpha</b></div>
+      <div class="spec"><div class="ic">⌨️</div><small>Клавіатура</small><b>Hator Rockfall 2 Optica</b></div>
+      <div class="spec"><div class="ic">💺</div><small>Крісло</small><b>HyperX Blast Core</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="bot">
+  <div class="wrap">
+    <div class="bot">
+      <div>
+        <div class="sec-head">
+          <h2>Бронюй у <span>Telegram</span></h2>
+          <p>Без дзвінків і переписок у директі</p>
+        </div>
+        <ul>
+          <li><i>🕹️</i><div><b>Бронювання ПК</b> — обираєш зону, день, час і кількість місць. Для компанії бот підбере компи поруч.</div></li>
+          <li><i>🕐</i><div><b>Графік на сьогодні</b> — бот одразу підкаже, чи працює клуб і до котрої.</div></li>
+          <li><i>🏆</i><div><b>Турніри та акції</b> — сповіщення про нічні пакети й турніри приходять одразу в Telegram.</div></li>
+          <li><i>⏰</i><div><b>Нагадування</b> — за годину до броні, щоб місце не пропало.</div></li>
+        </ul>
+        <a href="#" data-bot class="btn btn-red">Відкрити бота</a>
+      </div>
+
+      <div class="phone">
+        <div class="ph-head"><span class="globe">🌍</span><div><b>Галактика Бот</b><small>бот</small></div></div>
+        <div class="msg in">Привіт! 👋 Що бажаєш?</div>
+        <div class="kb"><span class="sel">🎮 Забронювати ПК</span><span>🕐 Графік сьогодні</span><span>💰 Ціни</span><span>🏆 Турніри</span></div>
+        <div class="msg in">Обери зону:</div>
+        <div class="kb"><span class="sel">PRO ZONE</span><span>PS5</span></div>
+        <div class="msg out">Субота, 18:00, 3 години, 4 ПК поруч</div>
+        <div class="msg in">✅ Заброньовано!<br>PRO ZONE · ПК 5–8<br>Сб, 18:00–21:00<br>Пакет 3 год: 4 × 225 ₴ = 900 ₴<br><br>Нагадаю за годину 😉</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="today">
+      <div>
+        <h3>🕐 Графік роботи</h3>
+        <p>Графік клубу змінюється щодня. Актуальний час роботи на сьогодні дивись у Telegram-боті або в сторіз Instagram.</p>
+      </div>
+      <a href="#" data-bot class="btn btn-red">Дізнатися графік</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Контакти</h2></div>
+    <div class="contact">
+      <div class="box">
+        <div class="r"><span>Адреса</span><b>м. Броди, вул. ______</b></div>
+        <div class="r"><span>Графік</span><b>щодня по-різному — у боті</b></div>
+        <div class="r"><span>Телефон</span><b>+380 __ ___ __ __</b></div>
+        <div class="r"><span>Instagram</span><b>@______</b></div>
+      </div>
+      <div class="box map">🗺️<br>Тут буде Google-карта</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Кібер клуб «Галактика», Броди</span>
+    <span>Демо-версія сайту</span>
+  </div>
+</footer>
+
+<a href="#" data-bot class="fab" aria-label="Telegram">
+  <svg viewBox="0 0 24 24"><path d="M9.04 15.6l-.37 5.2c.53 0 .76-.23 1.04-.5l2.5-2.4 5.18 3.8c.95.52 1.62.25 1.88-.88l3.4-15.96c.3-1.4-.5-1.95-1.43-1.6L1.2 9.1c-1.36.53-1.34 1.3-.23 1.64l5.12 1.6L18 4.9c.56-.37 1.07-.17.65.2"/></svg>
+</a>
+
+<script>
+  const btns=document.querySelectorAll('.toggle button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const d=b.dataset.d;
+    document.querySelectorAll('.num[data-wd]').forEach(n=>n.querySelector('.v').textContent=n.dataset[d]);
+    document.querySelectorAll('.ph[data-wd]').forEach(n=>n.textContent=n.dataset[d]);
+  }));
+</script>
+<div id="toast" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.3s;background:#16161a;border:1px solid var(--red);color:#fff;padding:14px 18px;border-radius:14px;font-size:14px;max-width:90%;text-align:center;z-index:30;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">🤖 Це демо: тут буде ваш Telegram-бот для бронювання ПК</div>
+<script>
+  const t=document.getElementById('toast');let tm;
+  document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';
+    clearTimeout(tm);tm=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)'},2600);
+  }));
+</script>
+</body>
+</html>
